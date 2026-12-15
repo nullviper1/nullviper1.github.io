@@ -6,23 +6,104 @@
       "status": "shipped",
       "repo": "https://github.com/nullviper1/nhi-sentinel-core",
       "summary": "Zero-trust runtime enforcement and evidence-based risk governance for non-human identities.",
-      "stack": ["Python", "FastAPI", "Pydantic", "cryptography", "SQLite", "Docker", "GitHub Actions"],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Pydantic",
+        "cryptography",
+        "SQLite",
+        "Docker",
+        "GitHub Actions"
+      ],
       "verification": {
         "pytest": 113,
         "ruff": "clean",
         "mypy_strict": "clean",
         "bandit": "0 issues",
-        "ci_python": ["3.11", "3.12", "3.13"]
+        "ci_python": [
+          "3.11",
+          "3.12",
+          "3.13"
+        ]
       },
       "benchmarks": {
         "source": "https://github.com/nullviper1/nhi-sentinel-core/blob/main/benchmarks.json",
         "method": "scripts/evaluate.py --iterations 1000, 12 synthetic fixtures, laptop, in-process",
-        "high_risk": { "precision": 1.0, "recall": 0.8333, "f1": 0.9091 },
-        "policy_rules": { "precision": 1.0, "recall": 1.0, "f1": 1.0 },
+        "high_risk": {
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1": 0.9091
+        },
+        "policy_rules": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
         "latency_ms": {
-          "handshake_challenge_plus_token": { "p50": 7.189, "p95": 11.654, "p99": 15.877 },
-          "protected_request_with_revocation_check": { "p50": 3.897, "p95": 8.135, "p99": 10.264 },
-          "risk_assessment_per_record": { "p50": 0.049, "p95": 0.068, "p99": 0.083 }
+          "handshake_challenge_plus_token": {
+            "p50": 7.189,
+            "p95": 11.654,
+            "p99": 15.877
+          },
+          "protected_request_with_revocation_check": {
+            "p50": 3.897,
+            "p95": 8.135,
+            "p99": 10.264
+          },
+          "risk_assessment_per_record": {
+            "p50": 0.049,
+            "p95": 0.068,
+            "p99": 0.083
+          }
+        }
+      }
+    },
+    {
+      "name": "mcp-agent-sentinel",
+      "status": "shipped",
+      "repo": "https://github.com/nullviper1/mcp-agent-sentinel-v2",
+      "summary": "Runtime capability firewall and privilege-drift governance engine for AI agents and MCP tool servers.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Pydantic",
+        "cryptography",
+        "SQLite",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "verification": {
+        "pytest": 237,
+        "coverage_pct": 99,
+        "ruff": "clean",
+        "mypy_strict": "clean",
+        "bandit": "0 issues"
+      },
+      "benchmarks": {
+        "source": "https://github.com/nullviper1/mcp-agent-sentinel-v2#benchmark-results",
+        "method": "scripts/evaluate.py over fixtures/benchmark_data.json, 20 labeled cases, laptop, in-process",
+        "detection": {
+          "tp": 13,
+          "fp": 0,
+          "tn": 7,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "latency_ms": {
+          "engine": {
+            "p50": 0.094,
+            "p95": 0.212,
+            "p99": 0.41,
+            "n": 5000
+          },
+          "gateway_round_trip": {
+            "p50": 17.2,
+            "p95": 24.3,
+            "p99": 30.1,
+            "n": 290
+          }
         }
       }
     },
@@ -31,14 +112,117 @@
       "status": "shipped",
       "repo": "https://github.com/nullviper1/NHI-Sentinel",
       "summary": "Full-stack NHI security platform with a React frontend.",
-      "stack": ["FastAPI", "React", "PostgreSQL", "Playwright", "Docker"],
+      "stack": [
+        "FastAPI",
+        "React",
+        "PostgreSQL",
+        "Playwright",
+        "Docker"
+      ],
       "benchmarks": {
         "source": "https://github.com/nullviper1/NHI-Sentinel/blob/main/docs/TEST_RESULTS.md",
-        "policy_rules_R1_R5": { "precision": 1.0, "recall": 1.0, "f1": 1.0, "identities": 100, "synthetic": true }
+        "policy_rules_R1_R5": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "identities": 100,
+          "synthetic": true
+        }
       }
     },
-    { "name": "mcp-agent-sentinel", "status": "planned", "repo": null },
-    { "name": "api-authz-drift-auditor", "status": "planned", "repo": null }
+    {
+      "name": "api-authz-drift-auditor",
+      "status": "planned",
+      "repo": null
+    },
+    {
+      "name": "release-weave",
+      "status": "shipped",
+      "repo": "https://github.com/nullviper1/release-weave",
+      "summary": "Supply-chain release gate: dependencies traced to approved source digests; a revoked intermediate signer blocks release.",
+      "verification": {
+        "pytest": 31
+      },
+      "benchmarks": {
+        "method": "20 labeled synthetic cases (13 block / 7 allow); p95 times decision logic only, excluding signing, database, HTTP and I/O",
+        "detection": {
+          "tp": 13,
+          "fp": 0,
+          "tn": 7,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "p95_us": 2241.8
+      }
+    },
+    {
+      "name": "mcp-agent-sentinel-lite",
+      "status": "shipped",
+      "repo": "https://github.com/nullviper1/mcp-agent-sentinel",
+      "summary": "Pre-dispatch decision service for a trusted MCP host; earlier sensitive reads constrain later calls across sessions.",
+      "verification": {
+        "pytest": 15
+      },
+      "benchmarks": {
+        "method": "20 labeled synthetic cases (13 block / 7 allow); p95 times decision logic only, excluding signing, database, HTTP and I/O",
+        "detection": {
+          "tp": 13,
+          "fp": 0,
+          "tn": 7,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "p95_us": 279.2
+      }
+    },
+    {
+      "name": "restore-quorum",
+      "status": "shipped",
+      "repo": "https://github.com/nullviper1/restore-quorum",
+      "summary": "Release gate for recovery rehearsals: two distinct operator signatures plus time and data-loss objectives.",
+      "verification": {
+        "pytest": 17
+      },
+      "benchmarks": {
+        "method": "20 labeled synthetic cases (13 block / 7 allow); p95 times decision logic only, excluding signing, database, HTTP and I/O",
+        "detection": {
+          "tp": 13,
+          "fp": 0,
+          "tn": 7,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "p95_us": 18.0
+      }
+    },
+    {
+      "name": "epsilon-turnstile",
+      "status": "shipped",
+      "repo": "https://github.com/nullviper1/epsilon-turnstile",
+      "summary": "Differential-privacy budget accountant: shared persistent budget, integer arithmetic, single write transaction.",
+      "verification": {
+        "pytest": 15
+      },
+      "benchmarks": {
+        "method": "20 labeled synthetic cases (13 block / 7 allow); p95 times decision logic only, excluding signing, database, HTTP and I/O",
+        "detection": {
+          "tp": 13,
+          "fp": 0,
+          "tn": 7,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "p95_us": 11.8
+      }
+    }
   ],
   "writeups": []
 }

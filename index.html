@@ -23,7 +23,7 @@
 
   <main class="wrap">
     <section id="projects">
-      <h2>Flagship project</h2>
+      <h2>Featured projects</h2>
       <article class="card flagship">
         <div class="card-head">
           <h3><a href="https://github.com/nullviper1/nhi-sentinel-core">nhi-sentinel-core</a></h3>
@@ -53,8 +53,74 @@
       </article>
     </section>
 
+      <article class="card flagship">
+        <div class="card-head">
+          <h3><a href="https://github.com/nullviper1/mcp-agent-sentinel-v2">mcp-agent-sentinel</a></h3>
+          <span class="status live">Shipped</span>
+        </div>
+        <p>A runtime capability firewall for AI agents and MCP tool servers. It decides on every tool call
+          before it reaches the tool.</p>
+        <ul>
+          <li><strong>Signed calls:</strong> Ed25519 request signatures bound to path and token, atomic nonce burn,
+            30-second tokens, immediate session and agent revocation, hash-chained audit log with tamper detection.</li>
+          <li><strong>Policy:</strong> detectors for path traversal, SSRF encodings, shell and SQL injection, exfiltration
+            chains built from stored call history, privilege escalation, manifest drift and unverified tools.</li>
+          <li><strong>Verified:</strong> 237 pytest tests at 99% coverage, ruff, mypy --strict and bandit clean, CI on GitHub Actions.</li>
+        </ul>
+        <div class="metrics">
+          <div><span class="num">1.00</span><span class="lbl">F1 on 20 labeled cases<br>(13 attacks · 7 benign)</span></div>
+          <div><span class="num">0.21 ms</span><span class="lbl">p95 policy engine<br>(rules + scoring)</span></div>
+          <div><span class="num">24.3 ms</span><span class="lbl">p95 full signed<br>gateway round trip</span></div>
+          <div><span class="num">237</span><span class="lbl">tests · 99%<br>coverage</span></div>
+        </div>
+        <p class="note">The 20 cases were written alongside the rules, so they are a regression suite, not a real-world
+          detection rate. Latency is measured in-process on a laptop.
+          <a href="https://github.com/nullviper1/mcp-agent-sentinel-v2#benchmark-results">Method and limits</a>.</p>
+        <p class="tags"><span>Python</span><span>FastAPI</span><span>Pydantic</span><span>cryptography</span><span>SQLite</span><span>Docker</span><span>GitHub Actions</span></p>
+      </article>
+    </section>
+
     <section id="more-projects">
       <h2>Other projects</h2>
+      <p class="note">Small, offline decision services. Each one scores 20 labeled synthetic cases (F1 1.00) as a regression
+        suite. The p95 times the decision logic only, excluding signing, database and HTTP.</p>
+      <div class="grid">
+      <article class="card">
+        <div class="card-head">
+          <h3><a href="https://github.com/nullviper1/release-weave">release-weave</a></h3>
+          <span class="status live">Shipped</span>
+        </div>
+        <p>Supply-chain release gate. It traces every declared dependency back to approved source digests, and a single
+          revoked intermediate signer blocks the release, even when the final package signature is valid.</p>
+        <p class="tags"><span>31 tests</span><span>p95 2.2 ms</span><span>Ed25519</span></p>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <h3><a href="https://github.com/nullviper1/mcp-agent-sentinel">mcp-agent-sentinel (lite)</a></h3>
+          <span class="status live">Shipped</span>
+        </div>
+        <p>Pre-dispatch decision service for a trusted MCP host. A permitted read of sensitive data changes what the same
+          agent may do next, even from a new session.</p>
+        <p class="tags"><span>15 tests</span><span>p95 279 µs</span><span>FastAPI</span></p>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <h3><a href="https://github.com/nullviper1/restore-quorum">restore-quorum</a></h3>
+          <span class="status live">Shipped</span>
+        </div>
+        <p>Release gate for recovery rehearsals. It requires two distinct operators to sign the same drill and checks
+          elapsed time and data loss against per-service objectives, recording why a release passed or failed.</p>
+        <p class="tags"><span>17 tests</span><span>p95 18 µs</span><span>Ed25519</span></p>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <h3><a href="https://github.com/nullviper1/epsilon-turnstile">epsilon-turnstile</a></h3>
+          <span class="status live">Shipped</span>
+        </div>
+        <p>Differential-privacy budget accountant for analytics jobs. Jobs that touch overlapping records share one
+          persistent budget, with integer arithmetic and a single write transaction against concurrent overspend.</p>
+        <p class="tags"><span>15 tests</span><span>p95 12 µs</span><span>SQLite</span></p>
+      </article>
       <article class="card">
         <div class="card-head">
           <h3><a href="https://github.com/nullviper1/NHI-Sentinel">NHI-Sentinel</a></h3>
@@ -65,16 +131,12 @@
           end-to-end journey on Docker Compose + PostgreSQL.</p>
         <p class="tags"><span>FastAPI</span><span>React</span><span>PostgreSQL</span><span>Playwright</span><span>Docker</span></p>
       </article>
+      </div>
     </section>
 
     <section id="tracks">
       <h2>Research tracks</h2>
       <div class="grid">
-        <article class="card">
-          <div class="card-head"><h3>mcp-agent-sentinel</h3><span class="status planned">Planned</span></div>
-          <p>AI agent and MCP security: tool permissions, prompt-injection paths into tool calls, and
-            identity and authorization for autonomous agents.</p>
-        </article>
         <article class="card">
           <div class="card-head"><h3>api-authz-drift-auditor</h3><span class="status planned">Planned</span></div>
           <p>Finds API authorization drift: endpoints whose real access rules no longer match the
