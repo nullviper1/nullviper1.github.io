@@ -1,0 +1,44 @@
+{
+  "updated": "2026-12-16",
+  "projects": [
+    {
+      "name": "nhi-sentinel-core",
+      "status": "shipped",
+      "repo": "https://github.com/nullviper1/nhi-sentinel-core",
+      "summary": "Zero-trust runtime enforcement and evidence-based risk governance for non-human identities.",
+      "stack": ["Python", "FastAPI", "Pydantic", "cryptography", "SQLite", "Docker", "GitHub Actions"],
+      "verification": {
+        "pytest": 113,
+        "ruff": "clean",
+        "mypy_strict": "clean",
+        "bandit": "0 issues",
+        "ci_python": ["3.11", "3.12", "3.13"]
+      },
+      "benchmarks": {
+        "source": "https://github.com/nullviper1/nhi-sentinel-core/blob/main/benchmarks.json",
+        "method": "scripts/evaluate.py --iterations 1000, 12 synthetic fixtures, laptop, in-process",
+        "high_risk": { "precision": 1.0, "recall": 0.8333, "f1": 0.9091 },
+        "policy_rules": { "precision": 1.0, "recall": 1.0, "f1": 1.0 },
+        "latency_ms": {
+          "handshake_challenge_plus_token": { "p50": 7.189, "p95": 11.654, "p99": 15.877 },
+          "protected_request_with_revocation_check": { "p50": 3.897, "p95": 8.135, "p99": 10.264 },
+          "risk_assessment_per_record": { "p50": 0.049, "p95": 0.068, "p99": 0.083 }
+        }
+      }
+    },
+    {
+      "name": "NHI-Sentinel",
+      "status": "shipped",
+      "repo": "https://github.com/nullviper1/NHI-Sentinel",
+      "summary": "Full-stack NHI security platform with a React frontend.",
+      "stack": ["FastAPI", "React", "PostgreSQL", "Playwright", "Docker"],
+      "benchmarks": {
+        "source": "https://github.com/nullviper1/NHI-Sentinel/blob/main/docs/TEST_RESULTS.md",
+        "policy_rules_R1_R5": { "precision": 1.0, "recall": 1.0, "f1": 1.0, "identities": 100, "synthetic": true }
+      }
+    },
+    { "name": "mcp-agent-sentinel", "status": "planned", "repo": null },
+    { "name": "api-authz-drift-auditor", "status": "planned", "repo": null }
+  ],
+  "writeups": []
+}
