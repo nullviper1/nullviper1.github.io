@@ -25,21 +25,22 @@
       <h2>Flagship project</h2>
       <article class="card flagship">
         <div class="card-head">
-          <h3><a href="https://github.com/nullviper1/nhi-sentinel-core">nhi-sentinel-core</a></h3>
+          <h3><a href="https://github.com/nullviper1/NHI-Sentinel">nhi-sentinel-core</a></h3>
           <span class="status live">Shipped</span>
         </div>
         <p>A two-layer security platform for non-human identities (NHIs).</p>
         <ul>
           <li><strong>Runtime zero-trust enforcement:</strong> Ed25519 challenge-response handshake,
             single-use server nonces against replay, short-lived random bearer tokens stored only as hashes,
-            immediate revocation checks on every protected request, RBAC admin API and a persistent SQLite audit log.</li>
+            immediate revocation checks on every protected request, RBAC admin API and a persistent audit log.</li>
           <li><strong>Evidence-based risk engine:</strong> NHI inventory ingestion with provenance, an explainable
             0–100 weighted risk score that penalizes missing telemetry instead of assuming it is safe,
             deterministic policy rules R1–R5 and a reviewer workflow.</li>
-          <li>Tested with pytest (replay, expiry boundaries, revocation), with an evaluation script that reports
-            precision, recall, F1 and latency. CI runs pytest, ruff and bandit.</li>
+          <li>Tested with pytest (stale and consumed challenges, invalid signatures, token expiry, revocation).
+            Rules R1–R5 scored precision/recall/F1 1.00 against 100 labeled synthetic identities.
+            CI runs pytest, Vitest, the frontend build and a Playwright end-to-end journey on Docker Compose + PostgreSQL.</li>
         </ul>
-        <p class="tags"><span>Python</span><span>FastAPI</span><span>Pydantic</span><span>cryptography</span><span>SQLite</span><span>Docker</span><span>GitHub Actions</span></p>
+        <p class="tags"><span>Python</span><span>FastAPI</span><span>Pydantic</span><span>cryptography</span><span>SQLite</span><span>PostgreSQL</span><span>React</span><span>Docker</span><span>GitHub Actions</span></p>
       </article>
     </section>
 
