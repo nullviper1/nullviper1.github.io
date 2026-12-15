@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nullviper1 · Security Engineering & Research</title>
+  <meta name="description" content="Security engineer focused on non-human identity, AI agent security, API authorization, smart contract auditing and open-source vulnerability research.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap hero">
+    <p class="kicker">security engineering · vulnerability research</p>
+    <h1>nullviper1</h1>
+    <p class="lede">I build security tooling for the identities that aren't people: API keys, service accounts,
+      workload tokens and AI agents. I also audit smart contracts and hunt bugs in open-source AI/ML software.</p>
+    <nav class="links">
+      <a href="https://github.com/nullviper1">GitHub</a>
+      <a href="#projects">Projects</a>
+      <a href="#tracks">Research tracks</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section id="projects">
+      <h2>Flagship project</h2>
+      <article class="card flagship">
+        <div class="card-head">
+          <h3><a href="https://github.com/nullviper1/nhi-sentinel-core">nhi-sentinel-core</a></h3>
+          <span class="status live">Shipped</span>
+        </div>
+        <p>A two-layer security platform for non-human identities (NHIs).</p>
+        <ul>
+          <li><strong>Runtime zero-trust enforcement:</strong> Ed25519 challenge-response handshake,
+            single-use server nonces against replay, short-lived random bearer tokens stored only as hashes,
+            immediate revocation checks on every protected request, RBAC admin API and a persistent SQLite audit log.</li>
+          <li><strong>Evidence-based risk engine:</strong> NHI inventory ingestion with provenance, an explainable
+            0–100 weighted risk score that penalizes missing telemetry instead of assuming it is safe,
+            deterministic policy rules R1–R5 and a reviewer workflow.</li>
+          <li>Tested with pytest (replay, expiry boundaries, revocation), with an evaluation script that reports
+            precision, recall, F1 and latency. CI runs pytest, ruff and bandit.</li>
+        </ul>
+        <p class="tags"><span>Python</span><span>FastAPI</span><span>Pydantic</span><span>cryptography</span><span>SQLite</span><span>Docker</span><span>GitHub Actions</span></p>
+      </article>
+    </section>
+
+    <section id="tracks">
+      <h2>Research tracks</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="card-head"><h3>mcp-agent-sentinel</h3><span class="status planned">Planned</span></div>
+          <p>AI agent and MCP security: tool permissions, prompt-injection paths into tool calls, and
+            identity and authorization for autonomous agents.</p>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>api-authz-drift-auditor</h3><span class="status planned">Planned</span></div>
+          <p>Finds API authorization drift: endpoints whose real access rules no longer match the
+            intended policy (BOLA/IDOR, missing function-level checks).</p>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>Smart contract auditing</h3><span class="status active">In progress</span></div>
+          <p>Competitive audits on Code4rena and Sherlock. Solidity/EVM, Foundry proofs of concept on local forks,
+            focusing on access control, oracle manipulation, rounding and upgradeability bugs.</p>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>AI/ML open-source security</h3><span class="status active">In progress</span></div>
+          <p>Coordinated vulnerability disclosure in open-source AI/ML tooling through huntr, with
+            reproductions done on local installs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="approach">
+      <h2>How I work</h2>
+      <ul class="plain">
+        <li>Authorized targets only: program scope, CTF infrastructure, local forks and my own labs.</li>
+        <li>Every claim backed by a reproducible proof of concept and a suggested fix.</li>
+        <li>Tooling held to engineering standards: typed code, tests, CI and honest benchmarks.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>© 2026 nullviper1 · <a href="https://github.com/nullviper1">github.com/nullviper1</a></p>
+  </footer>
+</body>
+</html>
