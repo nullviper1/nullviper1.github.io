@@ -18,7 +18,6 @@
       <a href="https://x.com/nullviperad">X (@nullviperad)</a>
       <a href="now.html">What I'm working on</a>
       <a href="#projects">Projects</a>
-      <a href="#writeups">Writeups</a>
       <a href="#tracks">Research tracks</a>
     </nav>
   </header>
@@ -136,37 +135,6 @@
       </div>
     </section>
 
-    <section id="writeups">
-      <h2>CTF &amp; lab writeups</h2>
-      <p class="note">Step-by-step writeups from intentionally vulnerable practice targets, run on a local instance.</p>
-      <div class="grid">
-        <article class="card">
-          <div class="card-head"><h3>OWASP Juice Shop: Login Admin</h3><span class="status live">Solved</span></div>
-          <p>SQL injection on the login form. Closing the email string and commenting out the password check logged in as the
-            admin account. Covers the root cause (string concatenation) and the parameterised-query fix.</p>
-          <p class="tags"><span>SQL injection</span><span>Authentication</span></p>
-        </article>
-        <article class="card">
-          <div class="card-head"><h3>OWASP Juice Shop: DOM XSS</h3><span class="status live">Solved</span></div>
-          <p>DOM-based XSS through the search query. Injecting an iframe with a <code>javascript:</code> URL ran script,
-            with the fix as encoding plus <code>textContent</code> plus a Content Security Policy.</p>
-          <p class="tags"><span>XSS</span><span>DOM</span></p>
-        </article>
-        <article class="card">
-          <div class="card-head"><h3>OWASP Juice Shop: Error Handling</h3><span class="status live">Solved</span></div>
-          <p>Malformed input across several endpoints exposed inconsistent error handling, including a framework error page
-            that leaked the server stack. Covers the fix: generic errors in production, detail in logs only.</p>
-          <p class="tags"><span>Security misconfiguration</span><span>Info leak</span></p>
-        </article>
-        <article class="card">
-          <div class="card-head"><h3>OWASP Juice Shop: Confidential Document</h3><span class="status live">Solved</span></div>
-          <p>An <code>/ftp</code> directory listing exposed a file marked confidential, readable without authentication.
-            Covers listing exposure and access control on static file routes.</p>
-          <p class="tags"><span>Sensitive data exposure</span><span>Access control</span></p>
-        </article>
-      </div>
-    </section>
-
     <section id="tracks">
       <h2>Research tracks</h2>
       <div class="grid">
@@ -198,8 +166,8 @@
     </section>
   </main>
 
-  <footer class="wrap">
-    <p>© 2026 nullviper1 · <a href="https://github.com/nullviper1">GitHub</a> · <a href="https://x.com/nullviperad">X</a></p>
+  <footer class="wrap" id="writeups">
+    <p>© 2026 nullviper1 · <a href="archive/">Lab archive</a> · <a href="https://github.com/nullviper1">GitHub</a> · <a href="https://x.com/nullviperad">X</a></p>
   </footer>
 </body>
 </html>

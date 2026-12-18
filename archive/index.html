@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab archive · nullviper1</title>
+  <meta name="description" content="Four OWASP Juice Shop lab notes on authentication, browser security, error handling and file access.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="wrap hero">
+    <p class="kicker"><a href="../">nullviper1</a> / archive</p>
+    <h1>Lab archive</h1>
+  </header>
+  <main class="wrap">
+    <section id="writeups">
+      <h2>CTF &amp; lab writeups</h2>
+      <p class="note">Step-by-step writeups from intentionally vulnerable practice targets, run on a local instance.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="card-head"><h3>OWASP Juice Shop: Login Admin</h3><span class="status live">Solved</span></div>
+          <p>SQL injection on the login form. Closing the email string and commenting out the password check logged in as the
+            admin account. Covers the root cause (string concatenation) and the parameterised-query fix.</p>
+          <p class="tags"><span>SQL injection</span><span>Authentication</span></p>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>OWASP Juice Shop: DOM XSS</h3><span class="status live">Solved</span></div>
+          <p>DOM-based XSS through the search query. Injecting an iframe with a <code>javascript:</code> URL ran script,
+            with the fix as encoding plus <code>textContent</code> plus a Content Security Policy.</p>
+          <p class="tags"><span>XSS</span><span>DOM</span></p>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>OWASP Juice Shop: Error Handling</h3><span class="status live">Solved</span></div>
+          <p>Malformed input across several endpoints exposed inconsistent error handling, including a framework error page
+            that leaked the server stack. Covers the fix: generic errors in production, detail in logs only.</p>
+          <p class="tags"><span>Security misconfiguration</span><span>Info leak</span></p>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>OWASP Juice Shop: Confidential Document</h3><span class="status live">Solved</span></div>
+          <p>An <code>/ftp</code> directory listing exposed a file marked confidential, readable without authentication.
+            Covers listing exposure and access control on static file routes.</p>
+          <p class="tags"><span>Sensitive data exposure</span><span>Access control</span></p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="../">← Back to the portfolio</a>
+  </footer>
+</body>
+</html>
