@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-21",
   "projects": [
     {
       "name": "nhi-sentinel-core",
@@ -59,7 +59,7 @@
       }
     },
     {
-      "name": "mcp-agent-sentinel",
+      "name": "mcp-agent-sentinel-v2",
       "status": "shipped",
       "repo": "https://github.com/nullviper1/mcp-agent-sentinel-v2",
       "summary": "Runtime capability firewall and privilege-drift governance engine for AI agents and MCP tool servers.",
@@ -134,94 +134,6 @@
       "name": "api-authz-drift-auditor",
       "status": "planned",
       "repo": null
-    },
-    {
-      "name": "release-weave",
-      "status": "shipped",
-      "repo": "https://github.com/nullviper1/release-weave",
-      "summary": "Supply-chain release gate: dependencies traced to approved source digests; a revoked intermediate signer blocks release.",
-      "verification": {
-        "pytest": 31
-      },
-      "benchmarks": {
-        "method": "20 labeled synthetic cases (13 block / 7 allow); p95 times decision logic only, excluding signing, database, HTTP and I/O",
-        "detection": {
-          "tp": 13,
-          "fp": 0,
-          "tn": 7,
-          "fn": 0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0
-        },
-        "p95_us": 2241.8
-      }
-    },
-    {
-      "name": "mcp-agent-sentinel-lite",
-      "status": "shipped",
-      "repo": "https://github.com/nullviper1/mcp-agent-sentinel",
-      "summary": "Pre-dispatch decision service for a trusted MCP host; earlier sensitive reads constrain later calls across sessions.",
-      "verification": {
-        "pytest": 15
-      },
-      "benchmarks": {
-        "method": "20 labeled synthetic cases (13 block / 7 allow); p95 times decision logic only, excluding signing, database, HTTP and I/O",
-        "detection": {
-          "tp": 13,
-          "fp": 0,
-          "tn": 7,
-          "fn": 0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0
-        },
-        "p95_us": 279.2
-      }
-    },
-    {
-      "name": "restore-quorum",
-      "status": "shipped",
-      "repo": "https://github.com/nullviper1/restore-quorum",
-      "summary": "Release gate for recovery rehearsals: two distinct operator signatures plus time and data-loss objectives.",
-      "verification": {
-        "pytest": 17
-      },
-      "benchmarks": {
-        "method": "20 labeled synthetic cases (13 block / 7 allow); p95 times decision logic only, excluding signing, database, HTTP and I/O",
-        "detection": {
-          "tp": 13,
-          "fp": 0,
-          "tn": 7,
-          "fn": 0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0
-        },
-        "p95_us": 18.0
-      }
-    },
-    {
-      "name": "epsilon-turnstile",
-      "status": "shipped",
-      "repo": "https://github.com/nullviper1/epsilon-turnstile",
-      "summary": "Differential-privacy budget accountant: shared persistent budget, integer arithmetic, single write transaction.",
-      "verification": {
-        "pytest": 15
-      },
-      "benchmarks": {
-        "method": "20 labeled synthetic cases (13 block / 7 allow); p95 times decision logic only, excluding signing, database, HTTP and I/O",
-        "detection": {
-          "tp": 13,
-          "fp": 0,
-          "tn": 7,
-          "fn": 0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0
-        },
-        "p95_us": 11.8
-      }
     }
   ],
   "writeups": []

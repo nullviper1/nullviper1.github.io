@@ -83,45 +83,7 @@
 
     <section id="more-projects">
       <h2>Other projects</h2>
-      <p class="note">Small, offline decision services. Each one scores 20 labeled synthetic cases (F1 1.00) as a regression
-        suite. The p95 times the decision logic only, excluding signing, database and HTTP.</p>
       <div class="grid">
-      <article class="card">
-        <div class="card-head">
-          <h3><a href="https://github.com/nullviper1/release-weave">release-weave</a></h3>
-          <span class="status live">Shipped</span>
-        </div>
-        <p>Supply-chain release gate. It traces every declared dependency back to approved source digests, and a single
-          revoked intermediate signer blocks the release, even when the final package signature is valid.</p>
-        <p class="tags"><span>31 tests</span><span>p95 2.2 ms</span><span>Ed25519</span></p>
-      </article>
-      <article class="card">
-        <div class="card-head">
-          <h3><a href="https://github.com/nullviper1/mcp-agent-sentinel">mcp-agent-sentinel (lite)</a></h3>
-          <span class="status live">Shipped</span>
-        </div>
-        <p>Pre-dispatch decision service for a trusted MCP host. A permitted read of sensitive data changes what the same
-          agent may do next, even from a new session.</p>
-        <p class="tags"><span>15 tests</span><span>p95 279 µs</span><span>FastAPI</span></p>
-      </article>
-      <article class="card">
-        <div class="card-head">
-          <h3><a href="https://github.com/nullviper1/restore-quorum">restore-quorum</a></h3>
-          <span class="status live">Shipped</span>
-        </div>
-        <p>Release gate for recovery rehearsals. It requires two distinct operators to sign the same drill and checks
-          elapsed time and data loss against per-service objectives, recording why a release passed or failed.</p>
-        <p class="tags"><span>17 tests</span><span>p95 18 µs</span><span>Ed25519</span></p>
-      </article>
-      <article class="card">
-        <div class="card-head">
-          <h3><a href="https://github.com/nullviper1/epsilon-turnstile">epsilon-turnstile</a></h3>
-          <span class="status live">Shipped</span>
-        </div>
-        <p>Differential-privacy budget accountant for analytics jobs. Jobs that touch overlapping records share one
-          persistent budget, with integer arithmetic and a single write transaction against concurrent overspend.</p>
-        <p class="tags"><span>15 tests</span><span>p95 12 µs</span><span>SQLite</span></p>
-      </article>
       <article class="card">
         <div class="card-head">
           <h3><a href="https://github.com/nullviper1/NHI-Sentinel">NHI-Sentinel</a></h3>
