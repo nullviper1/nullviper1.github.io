@@ -79,3 +79,8 @@ footer { padding: 32px 24px 48px; color: var(--muted); font-size: 14px; border-t
 .note { font-size: 13px; }
 .note code { background: #1f2937; padding: 1px 6px; border-radius: 4px; color: var(--text); }
 #more-projects .card { margin-top: 0; }
+
+.flagship h3 { overflow-wrap: anywhere; }
+.flagship .kicker { font-size: 12px; margin-bottom: 4px; }
+.grid { grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); }
+#more-projects li { margin-bottom: 6px; }

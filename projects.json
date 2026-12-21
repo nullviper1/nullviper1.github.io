@@ -1,139 +1,113 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "projects": [
     {
-      "name": "nhi-sentinel-core",
+      "name": "agent-pkg-firewall",
       "status": "shipped",
-      "repo": "https://github.com/nullviper1/nhi-sentinel-core",
-      "summary": "Zero-trust runtime enforcement and evidence-based risk governance for non-human identities.",
-      "stack": [
-        "Python",
-        "FastAPI",
-        "Pydantic",
-        "cryptography",
-        "SQLite",
-        "Docker",
-        "GitHub Actions"
-      ],
-      "verification": {
-        "pytest": 113,
-        "ruff": "clean",
-        "mypy_strict": "clean",
-        "bandit": "0 issues",
-        "ci_python": [
-          "3.11",
-          "3.12",
-          "3.13"
-        ]
-      },
-      "benchmarks": {
-        "source": "https://github.com/nullviper1/nhi-sentinel-core/blob/main/benchmarks.json",
-        "method": "scripts/evaluate.py --iterations 1000, 12 synthetic fixtures, laptop, in-process",
-        "high_risk": {
-          "precision": 1.0,
-          "recall": 0.8333,
-          "f1": 0.9091
-        },
-        "policy_rules": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0
-        },
-        "latency_ms": {
-          "handshake_challenge_plus_token": {
-            "p50": 7.189,
-            "p95": 11.654,
-            "p99": 15.877
-          },
-          "protected_request_with_revocation_check": {
-            "p50": 3.897,
-            "p95": 8.135,
-            "p99": 10.264
-          },
-          "risk_assessment_per_record": {
-            "p50": 0.049,
-            "p95": 0.068,
-            "p99": 0.083
-          }
-        }
-      }
+      "flagship": true,
+      "area": "Supply chain",
+      "repo": "https://github.com/nullviper1/agent-pkg-firewall",
+      "summary": "A dependency change is approved, then the lockfile is regenerated. One signed review covers one offline install (pip, uv, npm) and nothing else.",
+      "result": "120/120 changed npm lockfiles flagged by the signed digest on held-out projects; comparing names and versions flagged 86/120. Strict install support is still narrow.",
+      "tests": 157
+    },
+    {
+      "name": "waiver-scope",
+      "status": "shipped",
+      "flagship": true,
+      "area": "Kubernetes policy",
+      "repo": "https://github.com/nullviper1/waiver-scope",
+      "summary": "An exception can cover one workload before a release and one after, and not be the same one. It compares exact identities, not counts.",
+      "result": "12,769 generated selector checks over 47 public release artifacts, with the matcher checked against Kubernetes apimachinery.",
+      "tests": 83
+    },
+    {
+      "name": "rag-memory-poison-guard",
+      "status": "shipped",
+      "flagship": true,
+      "area": "AI memory",
+      "repo": "https://github.com/nullviper1/rag-memory-poison-guard",
+      "summary": "A replaced article can live on inside a cached answer. Lineage is rechecked when the answer is read.",
+      "result": "0/100 stale cached answers exposed with lineage checks, against 100/100 for an audience-only check (modeled test).",
+      "tests": 104
+    },
+    {
+      "name": "agent-delegation-attestor",
+      "status": "shipped",
+      "flagship": true,
+      "area": "Agent authorization",
+      "repo": "https://github.com/nullviper1/agent-delegation-attestor",
+      "summary": "Approval is withdrawn while a delegated agent still holds its ticket. The check runs at the database write.",
+      "result": "0/600 false allows on a synthetic policy suite, against 250/600 for a reuse-until-expiry gateway model.",
+      "tests": 62
+    },
+    {
+      "name": "boundary-receipts",
+      "status": "shipped",
+      "flagship": true,
+      "area": "Verification",
+      "repo": "https://github.com/nullviper1/boundary-receipts",
+      "summary": "A tool says \u201cdenied\u201d. This reads the database to see whether anything changed.",
+      "result": "20/20 labeled synthetic cases classified correctly, covering lost data, a lagging observer and incompatible keys."
+    },
+    {
+      "name": "pqc-crypto-radar",
+      "status": "shipped",
+      "flagship": true,
+      "area": "Post-quantum migration",
+      "repo": "https://github.com/nullviper1/pqc-crypto-radar",
+      "summary": "Turns certificate, CBOM and TLS exports into one decision per service, with an owner and a reason.",
+      "result": "1,268 public certificate observations in the reproducible study of how to join evidence across dates.",
+      "tests": 83
     },
     {
       "name": "mcp-agent-sentinel-v2",
       "status": "shipped",
+      "flagship": false,
       "repo": "https://github.com/nullviper1/mcp-agent-sentinel-v2",
-      "summary": "Runtime capability firewall and privilege-drift governance engine for AI agents and MCP tool servers.",
-      "stack": [
-        "Python",
-        "FastAPI",
-        "Pydantic",
-        "cryptography",
-        "SQLite",
-        "Docker",
-        "GitHub Actions"
-      ],
-      "verification": {
-        "pytest": 237,
-        "coverage_pct": 99,
-        "ruff": "clean",
-        "mypy_strict": "clean",
-        "bandit": "0 issues"
-      },
-      "benchmarks": {
-        "source": "https://github.com/nullviper1/mcp-agent-sentinel-v2#benchmark-results",
-        "method": "scripts/evaluate.py over fixtures/benchmark_data.json, 20 labeled cases, laptop, in-process",
-        "detection": {
-          "tp": 13,
-          "fp": 0,
-          "tn": 7,
-          "fn": 0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0
-        },
-        "latency_ms": {
-          "engine": {
-            "p50": 0.094,
-            "p95": 0.212,
-            "p99": 0.41,
-            "n": 5000
-          },
-          "gateway_round_trip": {
-            "p50": 17.2,
-            "p95": 24.3,
-            "p99": 30.1,
-            "n": 290
-          }
-        }
-      }
+      "summary": "Policy decision point for AI agent tool calls: signed requests, single-use nonces, exfiltration rules that follow the agent across sessions. 242 tests."
+    },
+    {
+      "name": "nhi-sentinel-core",
+      "status": "shipped",
+      "flagship": false,
+      "repo": "https://github.com/nullviper1/nhi-sentinel-core",
+      "summary": "Ed25519 login and risk governance for non-human identities. 113 tests."
+    },
+    {
+      "name": "offset-harbor",
+      "status": "shipped",
+      "flagship": false,
+      "repo": "https://github.com/nullviper1/offset-harbor",
+      "summary": "Works out safe Kafka restart offsets."
+    },
+    {
+      "name": "bom-parallax",
+      "status": "shipped",
+      "flagship": false,
+      "repo": "https://github.com/nullviper1/bom-parallax",
+      "summary": "Separates real SBOM changes from reporting changes."
+    },
+    {
+      "name": "parcelcut",
+      "status": "shipped",
+      "flagship": false,
+      "repo": "https://github.com/nullviper1/parcelcut",
+      "summary": "Keeps order fields a support bot doesn\u2019t need away from it."
+    },
+    {
+      "name": "binary-signal-triage",
+      "status": "shipped",
+      "flagship": false,
+      "repo": "https://github.com/nullviper1/binary-signal-triage",
+      "summary": "Local file triage."
     },
     {
       "name": "NHI-Sentinel",
       "status": "shipped",
+      "flagship": false,
       "repo": "https://github.com/nullviper1/NHI-Sentinel",
-      "summary": "Full-stack NHI security platform with a React frontend.",
-      "stack": [
-        "FastAPI",
-        "React",
-        "PostgreSQL",
-        "Playwright",
-        "Docker"
-      ],
-      "benchmarks": {
-        "source": "https://github.com/nullviper1/NHI-Sentinel/blob/main/docs/TEST_RESULTS.md",
-        "policy_rules_R1_R5": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "identities": 100,
-          "synthetic": true
-        }
-      }
-    },
-    {
-      "name": "api-authz-drift-auditor",
-      "status": "planned",
-      "repo": null
+      "summary": "Team project: full-stack non-human identity platform with a React frontend."
     }
   ],
   "writeups": []

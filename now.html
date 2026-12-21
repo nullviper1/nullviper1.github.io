@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What I'm working on · nullviper1</title>
   <meta name="description" content="What nullviper1 is building and testing right now: VAPT with a focus on broken access control, and open-source security tooling with measured results.">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="canonical" href="https://nullviper1.github.io/now.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="What I’m working on · nullviper1">
+  <meta property="og:description" content="What nullviper1 is building and testing right now.">
+  <meta property="og:url" content="https://nullviper1.github.io/now.html">
+  <meta property="og:image" content="https://nullviper1.github.io/assets/banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
   <style>
     .article { max-width: 720px; }
@@ -21,8 +29,8 @@
   <header class="wrap hero article">
     <p class="kicker"><a href="index.html">nullviper1</a> / now</p>
     <h1>What I'm working on</h1>
-    <p class="dateline">Updated 17 December 2026</p>
-    <p class="lede">Most of my time goes into two things: testing web apps and APIs for broken access control, and building small security tools that publish what they measured.</p>
+    <p class="dateline">Updated 22 December 2026</p>
+    <p class="lede">Most of my time now goes into bug bounty work on broken access control, and writing about what I learn on X.</p>
   </header>
 
   <main class="wrap article">
@@ -46,53 +54,29 @@
 
     <section>
       <h2>What I've shipped</h2>
-      <p>Each tool enforces an authorization decision at runtime, not only in a report. All numbers below come from each
-        repository's own benchmark output on small synthetic datasets. They are regression checks, not real-world error rates.</p>
-
-      <h3><a href="https://github.com/nullviper1/change-docket">change-docket</a></h3>
-      <p>Reconciles deployment evidence with approved change tickets, freezes a reproducible audit sample, and verifies
-        three-party Ed25519 sign-off. The access-control angle is separation of duties: when the ticket approver also
-        deployed the build, the docket cannot be closed as clean. That request returns HTTP 403.</p>
+      <p>Six tools that check an authorization or evidence decision where it takes effect. Details and numbers are on the <a href="index.html#projects">front page</a>.</p>
       <ul>
-        <li>20 labeled synthetic cases: 12 TP, 0 FP, 8 TN, 0 FN. p95 404.5 µs over 2,000 timed evaluations.</li>
-        <li>Rule evaluation and sampling p95: 1.52 ms at 24 clean deployments, 179.6 ms at 2,000.</li>
-        <li>44 tests, including 8 concurrent freeze requests converging on one commit.</li>
-      </ul>
-
-      <h3><a href="https://github.com/nullviper1/mcp-agent-sentinel-v2">mcp-agent-sentinel</a></h3>
-      <p>A runtime capability firewall for AI agents calling MCP tools. It decides each tool call against policy and
-        session history before dispatch, which is access control for agents.</p>
-      <ul>
-        <li>20 labeled cases: 13 TP, 0 FP, 7 TN, 0 FN.</li>
-        <li>p95 0.212 ms in the engine (n=5,000) and 24.3 ms through the gateway round trip (n=290).</li>
-        <li>237 tests, 99% coverage.</li>
-      </ul>
-
-      <h3><a href="https://github.com/nullviper1/nhi-sentinel-core">nhi-sentinel-core</a></h3>
-      <p>Zero-trust enforcement for non-human identities such as API keys, service accounts and workload tokens:
-        Ed25519 challenge-response, single-use nonces, short-lived tokens, and a revocation check on every request.</p>
-      <ul>
-        <li>High-risk detection F1 0.909 (precision 1.00, recall 0.83) on 12 synthetic fixtures. Policy-rule F1 1.00.</li>
-        <li>p95 11.7 ms for the full handshake and 8.1 ms for a protected request including the revocation check.</li>
-        <li>113 tests.</li>
+        <li><a href="https://github.com/nullviper1/agent-pkg-firewall">agent-pkg-firewall</a>: supply chain</li>
+        <li><a href="https://github.com/nullviper1/waiver-scope">waiver-scope</a>: Kubernetes policy</li>
+        <li><a href="https://github.com/nullviper1/rag-memory-poison-guard">rag-memory-poison-guard</a>: AI memory</li>
+        <li><a href="https://github.com/nullviper1/agent-delegation-attestor">agent-delegation-attestor</a>: agent authorization</li>
+        <li><a href="https://github.com/nullviper1/boundary-receipts">boundary-receipts</a>: verification</li>
+        <li><a href="https://github.com/nullviper1/pqc-crypto-radar">pqc-crypto-radar</a>: post-quantum migration</li>
       </ul>
     </section>
 
     <section>
       <h2>What's next</h2>
       <ul>
-        <li><strong>Contribute to OWASP:</strong> the Web Security Testing Guide is being revised for v5.0. I want to help
-          its authorization testing coverage, especially multi-tenant and API cases.</li>
-        <li><strong>Access-control test labs:</strong> small, deliberately vulnerable apps where each IDOR or privilege
-          escalation bug has a matching test case, so a fix can be proved.</li>
-        <li><strong>Writeups:</strong> public CTF solutions and already-disclosed bugs, with the reasoning behind each step.</li>
+        <li><strong>Bug bounty:</strong> authorization bugs in in-scope programs and open-source AI/ML tooling.</li>
+        <li><strong>Writeups:</strong> CTF solutions and already-disclosed bugs, with the reasoning behind each step.</li>
       </ul>
     </section>
 
     <div class="callout">
       <p><strong>Want to work on something together?</strong></p>
-      <p>I'm looking for people in VAPT, AppSec and authorization testing: to build test cases or tooling, review each
-        other's methodology, or contribute to OWASP docs. Reply to me or follow me on
+      <p>I'm looking for people in VAPT, AppSec and authorization testing: to build test cases or tooling and review each
+        other's methodology. Reply to me or follow me on
         <a href="https://x.com/nullviperad">X (@nullviperad)</a>, and see the work on <a href="https://github.com/nullviper1">GitHub</a>.</p>
     </div>
   </main>
