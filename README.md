@@ -2,4 +2,4 @@
 
 Personal portfolio: security engineering and vulnerability research.
 
-Live at **https://nullviper1.github.io**. It's a static HTML/CSS site served by GitHub Pages from the `main` branch.
+Live at **https://nullviper.pages.dev** (Cloudflare Pages, direct upload). Static HTML/CSS; re-upload after changes.
