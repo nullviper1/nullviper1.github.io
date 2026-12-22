@@ -19,7 +19,7 @@
 
   const commands = {
     help: () => print("whoami       who runs this\nprojects     list the tools\nshow <name>  what it measured\nopen <name>  go to the repo\npaper        read the paper\nstudio       SecureOps AI Studio\ncontact      where to reach me\nclear        empty the screen"),
-    whoami: () => print("nullviper. I break access checks: AI agents, machine identities, APIs, supply chain."),
+    whoami: () => print("nullviper. I break access checks: AI agents, machine identities, APIs, supply chain. Still building."),
     projects: () => projects.forEach((p) => print((p.flagship ? "* " : "  ") + p.name, p.flagship ? "hot" : "")),
     ls: () => commands.projects(),
     paper: () => { location.href = "research/"; },

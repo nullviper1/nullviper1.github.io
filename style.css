@@ -31,6 +31,8 @@ p { max-width: 68ch; }
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 58px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; font: 500 16px var(--mono); color: var(--text); }
 .brand img { width: 28px; height: 28px; border-radius: 5px; }
+.wip { color: var(--lamp); font-weight: 400; font-size: 13px; }
+.brand:hover { text-decoration: none; }
 .bar nav { display: flex; gap: 22px; }
 .bar nav a { color: var(--muted); padding: 8px 0; }
 .bar nav a:hover { color: var(--text); }
