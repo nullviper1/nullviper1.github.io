@@ -13,123 +13,139 @@
   <meta property="og:url" content="https://nullviper1.github.io/">
   <meta property="og:image" content="https://nullviper1.github.io/assets/banner.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script src="terminal.js" defer></script>
 </head>
-<body>
-  <header class="wrap hero">
-    <p class="kicker">security engineering · vulnerability research</p>
-    <h1>nullviper1</h1>
-    <p class="lede">I break access checks: AI agents, machine identities, APIs, supply chain. Every tool here runs locally, has tests and CI, and publishes its own numbers.</p>
-    <nav class="links">
-      <a href="https://github.com/nullviper1">GitHub</a>
-      <a href="https://x.com/nullviperad">X (@nullviperad)</a>
-      <a href="now.html">Now</a>
-      <a href="#projects">Projects</a>
-      <a href="#research">Research</a>
-      <a href="#tracks">Research tracks</a>
-    </nav>
-  </header>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bar"><div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="" width="28" height="28">nullviper</a>
+    <nav aria-label="Main"><a href="#projects">Projects</a><a href="#research">Research</a><a href="#studio">Studio</a><a href="now.html">Now</a></nav>
+  </div></div>
 
-  <main class="wrap">
-    <section id="projects">
-      <h2>Flagship work</h2>
-      <div class="grid">
-        <article class="card flagship">
-          <p class="kicker">Supply chain</p>
+  <main id="main">
+    <header class="wrap intro">
+      <img class="portrait" src="assets/avatar.jpg" alt="nullviper avatar: dark-haired anime character in a high-collared jacket" width="640" height="640">
+      <div>
+        <h1>nullviper</h1>
+        <p class="lede">I break access checks: AI agents, machine identities, APIs, supply chain.</p>
+        <p class="links"><a href="https://github.com/nullviper1">GitHub</a><a href="https://x.com/nullviperad">X @nullviperad</a><a href="research/">Paper</a><a href="https://secureopsaistudio.pages.dev/">SecureOps AI Studio</a></p>
+        <div class="term" hidden>
+          <div class="term-out" role="log" aria-label="Terminal output" tabindex="0"></div>
+          <form><label for="cmd">$</label><input id="cmd" aria-label="Command" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help"></form>
+          <div class="quick"><button type="button">help</button><button type="button">projects</button><button type="button">show waiver-scope</button><button type="button">sudo</button></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="slab" id="projects">
+      <h2>Six tools, each with its own numbers</h2>
+      <div class="work">
+        <article>
+          <p class="area">Supply chain</p>
           <h3><a href="https://github.com/nullviper1/agent-pkg-firewall">agent-pkg-firewall</a></h3>
           <p>A dependency change is approved, then the lockfile is regenerated. One signed review covers one offline install (pip, uv, npm) and nothing else.</p>
-          <div class="metrics"><div><span class="num">120/120</span><span class="lbl">changed npm lockfiles flagged by the signed digest on held-out projects; comparing names and versions flagged 86/120. Strict install support is still narrow.</span></div></div>
-          <p class="note">157 tests · <a href="https://github.com/nullviper1/agent-pkg-firewall">code and method</a></p>
+          <p class="num">120/120</p>
+          <p class="why">changed npm lockfiles flagged by the signed digest on held-out projects; comparing names and versions flagged 86/120. Strict install support is still narrow. 157 tests.</p>
         </article>
-        <article class="card flagship">
-          <p class="kicker">Kubernetes policy</p>
+        <article>
+          <p class="area">Kubernetes policy</p>
           <h3><a href="https://github.com/nullviper1/waiver-scope">waiver-scope</a></h3>
           <p>An exception can cover one workload before a release and one after, and not be the same one. It compares exact identities, not counts.</p>
-          <div class="metrics"><div><span class="num">12,769</span><span class="lbl">generated selector checks over 47 public release artifacts, with the matcher checked against Kubernetes apimachinery.</span></div></div>
-          <p class="note">83 tests · <a href="https://github.com/nullviper1/waiver-scope">code and method</a></p>
+          <p class="num">12,769</p>
+          <p class="why">generated selector checks over 47 public release artifacts, with the matcher checked against Kubernetes apimachinery. 83 tests.</p>
         </article>
-        <article class="card flagship">
-          <p class="kicker">AI memory</p>
+        <article>
+          <p class="area">AI memory</p>
           <h3><a href="https://github.com/nullviper1/rag-memory-poison-guard">rag-memory-poison-guard</a></h3>
           <p>A replaced article can live on inside a cached answer. Lineage is rechecked when the answer is read.</p>
-          <div class="metrics"><div><span class="num">0/100</span><span class="lbl">stale cached answers exposed with lineage checks, against 100/100 for an audience-only check (modeled test).</span></div></div>
-          <p class="note">The separate poisoning screen missed 138 of 350 contaminated retrievals in a labeled benchmark. 104 tests · <a href="https://github.com/nullviper1/rag-memory-poison-guard">code and method</a></p>
+          <p class="num">0/100</p>
+          <p class="why">stale cached answers exposed with lineage checks, against 100/100 for an audience-only check (modeled test). The separate poisoning screen missed 138 of 350 contaminated retrievals in a labeled benchmark. 104 tests.</p>
         </article>
-        <article class="card flagship">
-          <p class="kicker">Agent authorization</p>
+        <article>
+          <p class="area">Agent authorization</p>
           <h3><a href="https://github.com/nullviper1/agent-delegation-attestor">agent-delegation-attestor</a></h3>
           <p>Approval is withdrawn while a delegated agent still holds its ticket. The check runs at the database write.</p>
-          <div class="metrics"><div><span class="num">0/600</span><span class="lbl">false allows on a synthetic policy suite, against 250/600 for a reuse-until-expiry gateway model.</span></div></div>
-          <p class="note">161 of 644 current requests needed a fresh ticket in the modeled timing replay. 62 tests · <a href="https://github.com/nullviper1/agent-delegation-attestor">code and method</a></p>
+          <p class="num">0/600</p>
+          <p class="why">false allows on a synthetic policy suite, against 250/600 for a reuse-until-expiry gateway model. In a modeled timing replay, 161 of 644 current requests needed a fresh ticket. 62 tests.</p>
         </article>
-        <article class="card flagship">
-          <p class="kicker">Verification</p>
+        <article>
+          <p class="area">Verification</p>
           <h3><a href="https://github.com/nullviper1/boundary-receipts">boundary-receipts</a></h3>
           <p>A tool says “denied”. This reads the database to see whether anything changed.</p>
-          <div class="metrics"><div><span class="num">20/20</span><span class="lbl">labeled synthetic cases classified correctly, covering lost data, a lagging observer and incompatible keys.</span></div></div>
-          <p class="note">Authored regression cases; field accuracy remains unmeasured. <a href="https://github.com/nullviper1/boundary-receipts">code and method</a></p>
+          <p class="num">20/20</p>
+          <p class="why">labeled synthetic cases classified correctly, covering lost data, a lagging observer and incompatible keys. Authored regression cases; field accuracy remains unmeasured.</p>
         </article>
-        <article class="card flagship">
-          <p class="kicker">Post-quantum migration</p>
+        <article>
+          <p class="area">Post-quantum migration</p>
           <h3><a href="https://github.com/nullviper1/pqc-crypto-radar">pqc-crypto-radar</a></h3>
           <p>Turns certificate, CBOM and TLS exports into one decision per service, with an owner and a reason.</p>
-          <div class="metrics"><div><span class="num">1,268</span><span class="lbl">public certificate observations in the reproducible study of how to join evidence across dates.</span></div></div>
-          <p class="note">Exact fingerprints had zero false or missed joins; full subject matching tied in 27,258 held-out candidate pairs. 83 tests · <a href="https://github.com/nullviper1/pqc-crypto-radar">code and method</a></p>
+          <p class="num">1,268</p>
+          <p class="why">public certificate observations in the reproducible study of how to join evidence across dates. Exact fingerprints had zero false or missed joins; full subject matching tied in 27,258 held-out candidate pairs. 83 tests.</p>
         </article>
       </div>
       <p class="note">Numbers come from each repository’s own measurements on small, synthetic or held-out sets. They are not real-world error rates.</p>
     </section>
 
-    <section id="research">
+    <section class="slab" id="research">
       <h2>Research</h2>
-      <article class="card">
-        <div class="card-head"><h3>Bounded Evidence for LLM-Assisted Malware Triage</h3><span class="status">Published</span></div>
-        <p>An assistant that answers “routine” every time agrees with the reference rule on 99.60% of 504 files and misses both review cases. Four local models read the same report seven ways (14,112 responses); none repeated the full marker. Measured on a small sample, not a real-world rate.</p>
-        <p><a href="research/">Read the paper</a> · <a href="https://github.com/nullviper1/bounded-evidence-triage">data and one-command replay</a></p>
-      </article>
-    </section>
-
-    <section id="more-projects">
-      <h2>Also built</h2>
-      <ul class="plain">
-        <li><a href="https://github.com/nullviper1/mcp-agent-sentinel-v2">mcp-agent-sentinel-v2</a>: Policy decision point for AI agent tool calls: signed requests, single-use nonces, exfiltration rules that follow the agent across sessions. 242 tests.</li>
-        <li><a href="https://github.com/nullviper1/nhi-sentinel-core">nhi-sentinel-core</a>: Ed25519 login and risk governance for non-human identities. 113 tests.</li>
-        <li><a href="https://github.com/nullviper1/offset-harbor">offset-harbor</a>: Works out safe Kafka restart offsets.</li>
-        <li><a href="https://github.com/nullviper1/bom-parallax">bom-parallax</a>: Separates real SBOM changes from reporting changes.</li>
-        <li><a href="https://github.com/nullviper1/parcelcut">parcelcut</a>: Keeps order fields a support bot doesn’t need away from it.</li>
-        <li><a href="https://github.com/nullviper1/binary-signal-triage">binary-signal-triage</a>: Local file triage.</li>
-        <li><a href="https://github.com/nullviper1/NHI-Sentinel">NHI-Sentinel</a>: Team project: full-stack non-human identity platform with a React frontend.</li>
-      </ul>
-    </section>
-
-    <section id="tracks">
-      <h2>Research tracks</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="card-head"><h3>Smart contract auditing</h3><span class="status active">In progress</span></div>
-          <p>Competitive audits on Code4rena and Sherlock. Solidity/EVM, Foundry proofs of concept on local forks,
-            focusing on access control, oracle manipulation, rounding and upgradeability bugs.</p>
-        </article>
-        <article class="card">
-          <div class="card-head"><h3>AI/ML open-source security</h3><span class="status active">In progress</span></div>
-          <p>Coordinated vulnerability disclosure in open-source AI/ML tooling through huntr, with
-            reproductions done on local installs.</p>
-        </article>
+      <div class="split">
+        <div>
+          <h3>Bounded Evidence for LLM-Assisted Malware Triage</h3>
+          <p>An assistant that answers “routine” every time agrees with the reference rule on 99.60% of 504 files, and misses both review cases.</p>
+          <p>Four local models read the same report seven ways, 14,112 responses in all. None repeated the full marker. Measured on a small sample, not a real-world rate.</p>
+          <p><a class="btn" href="research/">Read the paper</a><a href="https://github.com/nullviper1/bounded-evidence-triage">Data and replay</a></p>
+        </div>
+        <ul class="rows">
+          <li style="grid-template-columns:1fr"><b>Smart contract auditing, in progress</b><span>Competitive audits on Code4rena and Sherlock, with Foundry proofs of concept on local forks.</span></li>
+          <li style="grid-template-columns:1fr"><b>AI/ML open-source security, in progress</b><span>Coordinated disclosure through huntr, reproduced on local installs.</span></li>
+        </ul>
       </div>
     </section>
 
-    <section id="approach">
+    <section class="slab" id="studio">
+      <h2>SecureOps AI Studio</h2>
+      <div class="split">
+        <div>
+          <p>The studio builds AI workflow automation, task-specific agents and custom internal software, with access control, logging and data protection designed in from the start.</p>
+          <p>Bring one workflow that costs your team time. The first step is working out the scope together.</p>
+          <p><a class="btn" href="https://secureopsaistudio.pages.dev/">Discuss a project</a></p>
+        </div>
+        <ul class="rows">
+          <li style="grid-template-columns:1fr"><b>AI workflow automation</b></li>
+          <li style="grid-template-columns:1fr"><b>AI agents and integrations</b></li>
+          <li style="grid-template-columns:1fr"><b>Custom software engineering</b></li>
+          <li style="grid-template-columns:1fr"><b>Secure AI implementation</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slab" id="more-projects">
+      <h2>Also built</h2>
+      <ul class="rows">
+        <li><a href="https://github.com/nullviper1/mcp-agent-sentinel-v2">mcp-agent-sentinel-v2</a><span>Policy decision point for AI agent tool calls: signed requests, single-use nonces, exfiltration rules that follow the agent across sessions. 242 tests.</span></li>
+        <li><a href="https://github.com/nullviper1/nhi-sentinel-core">nhi-sentinel-core</a><span>Ed25519 login and risk governance for non-human identities. 113 tests.</span></li>
+        <li><a href="https://github.com/nullviper1/offset-harbor">offset-harbor</a><span>Works out safe Kafka restart offsets.</span></li>
+        <li><a href="https://github.com/nullviper1/bom-parallax">bom-parallax</a><span>Separates real SBOM changes from reporting changes.</span></li>
+        <li><a href="https://github.com/nullviper1/parcelcut">parcelcut</a><span>Keeps order fields a support bot doesn’t need away from it.</span></li>
+        <li><a href="https://github.com/nullviper1/binary-signal-triage">binary-signal-triage</a><span>Local file triage.</span></li>
+        <li><a href="https://github.com/nullviper1/NHI-Sentinel">NHI-Sentinel</a><span>Team project: full-stack non-human identity platform with a React frontend.</span></li>
+      </ul>
+    </section>
+
+    <section class="slab" id="approach">
       <h2>How I work</h2>
-      <ul class="plain">
-        <li>Authorized targets only: program scope, CTF infrastructure, local forks and my own labs.</li>
-        <li>Every claim backed by a reproducible proof of concept and a suggested fix.</li>
-        <li>Tooling held to engineering standards: typed code, tests, CI and honest benchmarks.</li>
+      <ul class="rows">
+        <li><b>Authorized targets only</b><span>Program scope, CTF infrastructure, local forks and my own labs.</span></li>
+        <li><b>Proof with every claim</b><span>A reproducible proof of concept and a suggested fix.</span></li>
+        <li><b>Tools you can check</b><span>Typed code, tests, CI and honest benchmarks.</span></li>
       </ul>
     </section>
   </main>
 
-  <footer class="wrap" id="writeups">
-    <p>© 2026 nullviper1 · <a href="archive/">Lab archive</a> · <a href="https://github.com/nullviper1">GitHub</a> · <a href="https://x.com/nullviperad">X</a></p>
-  </footer>
+  <footer class="wrap">© 2026 nullviper · <a href="archive/">Lab archive</a> · <a href="now.html">Now</a></footer>
 </body>
 </html>

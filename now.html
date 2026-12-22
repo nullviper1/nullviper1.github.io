@@ -13,19 +13,18 @@
   <meta property="og:url" content="https://nullviper1.github.io/now.html">
   <meta property="og:image" content="https://nullviper1.github.io/assets/banner.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
-  <style>
-    .article { max-width: 720px; }
-    .article p, .article li { color: var(--muted); }
-    .article strong { color: var(--text); }
-    .article h2 { margin-top: 40px; }
-    .article h3 { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 17px; margin: 28px 0 6px; }
-    .dateline { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--accent); font-size: 14px; }
-    .callout { background: var(--panel); border: 1px solid var(--accent); border-radius: 10px; padding: 18px 22px; margin-top: 32px; }
-    .callout p { margin: 0 0 8px; }
-  </style>
 </head>
-<body>
+<body class="inner">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bar"><div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="" width="28" height="28">nullviper</a>
+    <nav aria-label="Main"><a href="#projects">Projects</a><a href="#research">Research</a><a href="#studio">Studio</a><a href="now.html">Now</a></nav>
+  </div></div>
+
   <header class="wrap hero article">
     <p class="kicker"><a href="index.html">nullviper1</a> / now</p>
     <h1>What I'm working on</h1>
@@ -33,7 +32,7 @@
     <p class="lede">Most of my time now goes into bug bounty work on broken access control, and writing about what I learn on X.</p>
   </header>
 
-  <main class="wrap article">
+  <main id="main" class="wrap article">
     <section>
       <h2>Focus: VAPT and broken access control</h2>
       <p>Broken access control is number one on the OWASP Top 10 (A01). Its root cause is usually simple. The application
