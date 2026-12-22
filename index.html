@@ -52,28 +52,28 @@
           <h3><a href="https://github.com/nullviper1/rag-memory-poison-guard">rag-memory-poison-guard</a></h3>
           <p>A replaced article can live on inside a cached answer. Lineage is rechecked when the answer is read.</p>
           <div class="metrics"><div><span class="num">0/100</span><span class="lbl">stale cached answers exposed with lineage checks, against 100/100 for an audience-only check (modeled test).</span></div></div>
-          <p class="note">104 tests · <a href="https://github.com/nullviper1/rag-memory-poison-guard">code and method</a></p>
+          <p class="note">The separate poisoning screen missed 138 of 350 contaminated retrievals in a labeled benchmark. 104 tests · <a href="https://github.com/nullviper1/rag-memory-poison-guard">code and method</a></p>
         </article>
         <article class="card flagship">
           <p class="kicker">Agent authorization</p>
           <h3><a href="https://github.com/nullviper1/agent-delegation-attestor">agent-delegation-attestor</a></h3>
           <p>Approval is withdrawn while a delegated agent still holds its ticket. The check runs at the database write.</p>
           <div class="metrics"><div><span class="num">0/600</span><span class="lbl">false allows on a synthetic policy suite, against 250/600 for a reuse-until-expiry gateway model.</span></div></div>
-          <p class="note">62 tests · <a href="https://github.com/nullviper1/agent-delegation-attestor">code and method</a></p>
+          <p class="note">161 of 644 current requests needed a fresh ticket in the modeled timing replay. 62 tests · <a href="https://github.com/nullviper1/agent-delegation-attestor">code and method</a></p>
         </article>
         <article class="card flagship">
           <p class="kicker">Verification</p>
           <h3><a href="https://github.com/nullviper1/boundary-receipts">boundary-receipts</a></h3>
           <p>A tool says “denied”. This reads the database to see whether anything changed.</p>
           <div class="metrics"><div><span class="num">20/20</span><span class="lbl">labeled synthetic cases classified correctly, covering lost data, a lagging observer and incompatible keys.</span></div></div>
-          <p class="note"><a href="https://github.com/nullviper1/boundary-receipts">code and method</a></p>
+          <p class="note">Authored regression cases; field accuracy remains unmeasured. <a href="https://github.com/nullviper1/boundary-receipts">code and method</a></p>
         </article>
         <article class="card flagship">
           <p class="kicker">Post-quantum migration</p>
           <h3><a href="https://github.com/nullviper1/pqc-crypto-radar">pqc-crypto-radar</a></h3>
           <p>Turns certificate, CBOM and TLS exports into one decision per service, with an owner and a reason.</p>
           <div class="metrics"><div><span class="num">1,268</span><span class="lbl">public certificate observations in the reproducible study of how to join evidence across dates.</span></div></div>
-          <p class="note">83 tests · <a href="https://github.com/nullviper1/pqc-crypto-radar">code and method</a></p>
+          <p class="note">Exact fingerprints had zero false or missed joins; full subject matching tied in 27,258 held-out candidate pairs. 83 tests · <a href="https://github.com/nullviper1/pqc-crypto-radar">code and method</a></p>
         </article>
       </div>
       <p class="note">Numbers come from each repository’s own measurements on small, synthetic or held-out sets. They are not real-world error rates.</p>

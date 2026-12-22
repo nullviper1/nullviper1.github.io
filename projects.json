@@ -28,7 +28,7 @@
       "area": "AI memory",
       "repo": "https://github.com/nullviper1/rag-memory-poison-guard",
       "summary": "A replaced article can live on inside a cached answer. Lineage is rechecked when the answer is read.",
-      "result": "0/100 stale cached answers exposed with lineage checks, against 100/100 for an audience-only check (modeled test).",
+      "result": "0/100 stale cached answers exposed with lineage checks, against 100/100 for an audience-only check (modeled test). The separate poisoning screen missed 138 of 350 contaminated retrievals in a labeled benchmark.",
       "tests": 104
     },
     {
@@ -38,7 +38,7 @@
       "area": "Agent authorization",
       "repo": "https://github.com/nullviper1/agent-delegation-attestor",
       "summary": "Approval is withdrawn while a delegated agent still holds its ticket. The check runs at the database write.",
-      "result": "0/600 false allows on a synthetic policy suite, against 250/600 for a reuse-until-expiry gateway model.",
+      "result": "0/600 false allows on a synthetic policy suite, against 250/600 for a reuse-until-expiry gateway model. In a modeled timing replay, 161 of 644 current requests needed a fresh ticket.",
       "tests": 62
     },
     {
@@ -48,7 +48,7 @@
       "area": "Verification",
       "repo": "https://github.com/nullviper1/boundary-receipts",
       "summary": "A tool says \u201cdenied\u201d. This reads the database to see whether anything changed.",
-      "result": "20/20 labeled synthetic cases classified correctly, covering lost data, a lagging observer and incompatible keys."
+      "result": "20/20 labeled synthetic cases classified correctly, covering lost data, a lagging observer and incompatible keys. Authored regression cases; field accuracy remains unmeasured."
     },
     {
       "name": "pqc-crypto-radar",
@@ -57,7 +57,7 @@
       "area": "Post-quantum migration",
       "repo": "https://github.com/nullviper1/pqc-crypto-radar",
       "summary": "Turns certificate, CBOM and TLS exports into one decision per service, with an owner and a reason.",
-      "result": "1,268 public certificate observations in the reproducible study of how to join evidence across dates.",
+      "result": "1,268 public certificate observations in the reproducible study of how to join evidence across dates. Exact fingerprints had zero false or missed joins; full subject matching tied in 27,258 held-out candidate pairs.",
       "tests": 83
     },
     {
