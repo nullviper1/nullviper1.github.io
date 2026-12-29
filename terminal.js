@@ -24,7 +24,7 @@
     ls: () => commands.projects(),
     paper: () => { location.href = "research/"; },
     studio: () => go("https://secureopsaistudio.pages.dev/"),
-    contact: () => print("X       @nullviperad\nGitHub  nullviper1"),
+    contact: () => print("Mail    security@nullviper1.in\nX       @nullviperad\nGitHub  nullviper1"),
     clear: () => out.replaceChildren(),
     sudo: () => print("denied. The check runs at the write, not at the prompt.", "hot"),
     show: (name) => find(name, (p) => { print(p.summary); if (p.result) print(p.result, "hot"); }),
